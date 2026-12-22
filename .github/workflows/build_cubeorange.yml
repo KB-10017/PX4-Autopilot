@@ -1,0 +1,20 @@
+name: Build Cube Orange
+on:
+  workflow_dispatch:
+  push:
+    branches: [ patch-1 ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: px4io/px4-dev-nuttx-focal:latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build Cube Orange
+        run: make cubepilot_cubeorange_default
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubepilot_cubeorange_default
+          path: build/cubepilot_cubeorange_default/*.px4
