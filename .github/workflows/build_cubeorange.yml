@@ -7,7 +7,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container:
-      image: px4io/px4-dev-nuttx-focal:latest
+      image: px4io/px4-dev-nuttx-jammy:latest
     steps:
       - uses: actions/checkout@v4
         with:
