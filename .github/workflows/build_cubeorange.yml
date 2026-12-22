@@ -12,8 +12,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
       - name: Build Cube Orange
-        run: make cubepilot_cubeorange_default
+        run: |
+          git config --global --add safe.directory '*'
+          make cubepilot_cubeorange_default
       - uses: actions/upload-artifact@v4
         with:
           name: cubepilot_cubeorange_default
